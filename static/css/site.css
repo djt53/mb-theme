@@ -256,6 +256,44 @@ a.post-date:hover {
   margin: 2rem 0;
 }
 
+/* Archive: category filters, then one line per post */
+.archive-categories {
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-bottom: 2.5rem;
+  font-size: 0.85rem;
+}
+
+.archive {
+  list-style: none;
+}
+
+.archive li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+}
+
+a.archive-summary:link,
+a.archive-summary:visited {
+  background: none;
+  padding: 0;
+  color: var(--fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+a.archive-summary:hover {
+  color: var(--accent);
+}
+
+.archive li a.post-date {
+  margin: 0;
+}
+
 /* Category list */
 .terms {
   list-style: none;
