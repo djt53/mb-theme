@@ -1,0 +1,18 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{{ $title := .Site.Title }}
+{{ if and (ne .Kind "home") .Title }}{{ $title = printf "%s | %s" .Title .Site.Title }}{{ end }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | htmlUnescape | truncate 160 }}{{ end }}">
+<!-- Inline: must run before render to prevent a flash of the wrong theme -->
+<script>
+  (function () {
+    var stored = null;
+    try { stored = localStorage.getItem('theme'); } catch (e) {}
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = stored || (prefersDark ? 'dark' : 'light');
+  })();
+</script>
+{{ partial "microblog_head.html" . }}
+{{/* After micro.blog's custom.css, so the site's own styles win */}}
+<link rel="stylesheet" href="{{ "css/site.css" | relURL }}?{{ .Site.Params.theme_seconds }}">

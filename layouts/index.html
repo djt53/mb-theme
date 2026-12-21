@@ -1,0 +1,9 @@
+{{ define "main" }}
+  {{ $paginator := .Paginate (where .Site.RegularPages "Type" "post") }}
+  <div class="h-feed">
+    {{ range $paginator.Pages }}
+      {{ partial "post.html" . }}
+    {{ end }}
+  </div>
+  {{ partial "pagination.html" $paginator }}
+{{ end }}

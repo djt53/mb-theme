@@ -1,0 +1,11 @@
+{{ define "main" }}
+  {{/* Category and other list pages */}}
+  {{ with .Title }}<h1 class="page-title">{{ . }}</h1>{{ end }}
+  {{ $paginator := .Paginate .Pages }}
+  <div class="h-feed">
+    {{ range $paginator.Pages }}
+      {{ partial "post.html" . }}
+    {{ end }}
+  </div>
+  {{ partial "pagination.html" $paginator }}
+{{ end }}

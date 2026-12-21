@@ -1,0 +1,13 @@
+{{ define "main" }}
+  {{ if eq .Type "post" }}
+    {{ partial "post.html" . }}
+  {{ else }}
+    {{/* Pages (about, etc.): a title and the body, no date */}}
+    <article class="page">
+      {{ with .Title }}<h1 class="page-title">{{ . }}</h1>{{ end }}
+      <div class="prose">
+        {{ .Content }}
+      </div>
+    </article>
+  {{ end }}
+{{ end }}

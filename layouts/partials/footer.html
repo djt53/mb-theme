@@ -1,0 +1,14 @@
+<footer>
+  <a href="{{ "archive/" | relURL }}">archive</a>
+  <a href="{{ "feed.xml" | relURL }}">rss</a>
+  <a href="https://micro.blog/{{ .Site.Params.author.username }}">micro.blog</a>
+</footer>
+<script>
+  document.querySelectorAll('.theme-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = theme;
+      try { localStorage.setItem('theme', theme); } catch (e) {}
+    });
+  });
+</script>

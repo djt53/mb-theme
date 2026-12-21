@@ -1,0 +1,6 @@
+{{ if or .HasPrev .HasNext }}
+  <nav class="pagination">
+    {{ if .HasNext }}<a href="{{ .Next.URL }}">older</a>{{ else }}<span></span>{{ end }}
+    {{ if .HasPrev }}<a href="{{ .Prev.URL }}">newer</a>{{ end }}
+  </nav>
+{{ end }}

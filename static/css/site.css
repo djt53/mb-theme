@@ -1,0 +1,279 @@
+/* Matches davidtingle.com (src/layouts/Layout.astro): same tokens, column, header and links */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Dark is the default; the inline head script sets data-theme */
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --fg: #fff;
+  --muted: #888;
+  --soft: #aaa;
+  --border: #222;
+  --accent: #7fb0ff;
+  --hl: #16345f;
+  --hl-fg: #fff;
+  --code-bg: #111;
+  --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --accent: #1f5fd1;
+  --hl: #dbe9ff;
+  --hl-fg: #000;
+  --bg: #fff;
+  --fg: #000;
+  --muted: #777;
+  --soft: #555;
+  --border: #e5e5e5;
+  --code-bg: #f4f4f4;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  max-width: 48rem;
+  margin: 4rem auto;
+  padding: 0 1.5rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 3rem;
+}
+
+.site-name {
+  font-weight: 300;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.theme-toggle:hover {
+  color: var(--fg);
+}
+
+/* Show the icon for the theme you'd switch to */
+[data-theme="dark"] .icon-moon,
+[data-theme="light"] .icon-sun {
+  display: none;
+}
+
+/* Links are highlighted, not underlined. Listed with :link/:visited to beat micro.blog's custom.css */
+a,
+a:link,
+a:visited,
+a:active {
+  color: var(--hl-fg);
+  background: var(--hl);
+  text-decoration: none;
+  padding: 0.05em 0.3em;
+  border-radius: 0.3em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Header, dates, footer and pagination are quiet, not highlighted */
+header a:link,
+header a:visited,
+a.post-date:link,
+a.post-date:visited,
+footer a:link,
+footer a:visited,
+.pagination a:link,
+.pagination a:visited {
+  background: none;
+  padding: 0;
+}
+
+a.site-name:link,
+a.site-name:visited {
+  color: var(--fg);
+}
+
+nav a,
+nav a:link,
+nav a:visited,
+footer a,
+footer a:link,
+footer a:visited,
+.pagination a,
+.pagination a:link,
+.pagination a:visited {
+  color: var(--muted);
+}
+
+nav a:hover,
+footer a:hover,
+.pagination a:hover {
+  color: var(--fg);
+}
+
+::selection {
+  background: var(--hl);
+  color: var(--hl-fg);
+}
+
+.page-title {
+  font-weight: 300;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 2rem;
+}
+
+/* Posts */
+.post {
+  margin-bottom: 3.5rem;
+}
+
+a.post-date,
+a.post-date:link,
+a.post-date:visited {
+  display: inline-block;
+  margin-bottom: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+a.post-date:hover {
+  color: var(--fg);
+}
+
+.post-title {
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+/* Rendered post bodies */
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre,
+.prose table {
+  margin-bottom: 1.25em;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.prose h1,
+.prose h2,
+.prose h3 {
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 2rem 0 0.75rem;
+}
+
+.prose h1 { font-size: 1.35rem; }
+.prose h2 { font-size: 1.15rem; }
+.prose h3 { font-size: 1rem; }
+
+.prose ul,
+.prose ol {
+  padding-left: 1.5rem;
+}
+
+.prose li {
+  margin-bottom: 0.3em;
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem 0;
+}
+
+.prose blockquote {
+  border: none;
+  border-left: 2px solid var(--border);
+  margin: 0 0 1.25em;
+  padding: 0 0 0 1.25rem;
+  color: var(--soft);
+}
+
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.875em;
+  background: var(--code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+.prose pre {
+  background: var(--code-bg);
+  border-radius: 4px;
+  padding: 1em;
+  overflow-x: auto;
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.8125rem;
+}
+
+.prose hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+/* Older / newer, and the footer */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  margin: 1rem 0 3rem;
+}
+
+footer {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  body {
+    margin: 2.5rem auto;
+  }
+}
